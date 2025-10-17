@@ -293,6 +293,7 @@ fn compileRaylib(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.
         .files = c_source_files.items,
         .flags = raylib_flags_arr.items,
     });
+    raylib.root_module.addIncludePath(b.path("src"));
 
     return raylib;
 }
